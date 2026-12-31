@@ -164,7 +164,19 @@ export default function GreetingCard({ recipientName, reducedMotion }) {
           With warm wishes and heartfelt regards.
         </p>
 
-        <div className="mt-6 flex flex-col items-center gap-1.5">
+        <div className="mt-7 flex flex-col items-center gap-2">
+          <div className="relative mb-1">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-1 rounded-full bg-gradient-to-tr from-[#d4af37]/60 via-[#fde08d]/40 to-[#d4af37]/60 blur-sm"
+            />
+            <img
+              src="/gurudev.jpg"
+              alt="Gurudev S Hiremath"
+              loading="lazy"
+              className="relative h-24 w-24 rounded-full border-2 border-[#fde08d]/70 object-cover object-top shadow-[0_8px_28px_rgba(212,175,55,0.32)] sm:h-28 sm:w-28"
+            />
+          </div>
           <p className="font-display gold-gradient-text text-lg font-semibold tracking-[0.12em] sm:text-xl">
             Gurudev S Hiremath
           </p>
