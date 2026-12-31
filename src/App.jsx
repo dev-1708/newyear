@@ -159,14 +159,6 @@ export default function App() {
                 <p className="mt-3 text-sm text-[#fde08d]/85">
                   — Gurudev S Hiremath, lots of love ❤️
                 </p>
-                <a
-                  href="https://gurudevshiremath.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-block text-xs tracking-wider text-[#fde08d]/75 underline underline-offset-4 transition-colors hover:text-[#fde08d]"
-                >
-                  https://gurudevshiremath.vercel.app/
-                </a>
                 <button
                   type="button"
                   onClick={() => setStage('greeting')}
