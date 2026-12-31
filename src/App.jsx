@@ -19,7 +19,8 @@ export default function App() {
   const pageContainerRef = useRef(null);
   const lastSparkTimeRef = useRef(0);
   const reducedMotion = useReducedMotionPreference();
-  const { isPlaying, startAudio, stopAudio, toggleAudio, playChimeBurst } = useFestiveAudio();
+  const { isPlaying, startAudio, stopAudio, toggleAudio, playChimeBurst, playFireworkSound } =
+    useFestiveAudio();
 
   const recipientName = useMemo(() => getRecipientFromUrl(), []);
 
@@ -52,6 +53,7 @@ export default function App() {
     const interactive = event.target.closest('button, a, input, label, textarea');
     if (interactive) return;
     fireworksRef.current?.launchAt(event.clientX, event.clientY);
+    playFireworkSound();
   };
 
   const handlePointerMove = (event) => {
@@ -157,6 +159,14 @@ export default function App() {
                 <p className="mt-3 text-sm text-[#fde08d]/85">
                   — Gurudev S Hiremath, lots of love ❤️
                 </p>
+                <a
+                  href="https://gurudevshiremath.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-xs tracking-wider text-[#fde08d]/75 underline underline-offset-4 transition-colors hover:text-[#fde08d]"
+                >
+                  https://gurudevshiremath.vercel.app/
+                </a>
                 <button
                   type="button"
                   onClick={() => setStage('greeting')}

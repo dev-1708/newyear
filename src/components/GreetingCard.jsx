@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Sparkles } from 'lucide-react';
+import { ExternalLink, Heart, Sparkles } from 'lucide-react';
 import { getSalutation } from '../utils/personalization';
 
 /**
@@ -164,13 +164,22 @@ export default function GreetingCard({ recipientName, reducedMotion }) {
           With warm wishes and heartfelt regards.
         </p>
 
-        <div className="mt-6 flex flex-col items-center gap-1">
+        <div className="mt-6 flex flex-col items-center gap-1.5">
           <p className="font-display gold-gradient-text text-lg font-semibold tracking-[0.12em] sm:text-xl">
             Gurudev S Hiremath
           </p>
           <p className="font-serif text-lg italic text-[#f7e7ce]/90 sm:text-xl">
             lots of love ❤️
           </p>
+          <a
+            href="https://gurudevshiremath.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-pill mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium tracking-wider text-[#fde08d] transition-all duration-200 hover:border-[#fde08d]/70 hover:bg-[#d4af37]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fde08d] sm:text-sm"
+          >
+            <span>gurudevshiremath.vercel.app</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </motion.div>
     </motion.article>
