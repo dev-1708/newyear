@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 
 const HOLD_DURATION_MS = 1100;
 
@@ -138,9 +137,13 @@ export default function OpeningScreen({ recipientName, onOpen, reducedMotion }) 
 
         <motion.div
           variants={itemVariants}
-          className="glass-pill mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-[#fde08d]/95 sm:mb-8 sm:text-sm"
+          className="glass-pill mb-6 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-4 text-xs font-medium uppercase tracking-[0.22em] text-[#fde08d]/95 sm:mb-8 sm:text-sm"
         >
-          <Sparkles className="h-3.5 w-3.5 text-[#fde08d]" aria-hidden="true" />
+          <img
+            src="/gurudev.jpg"
+            alt="Gurudev S Hiremath"
+            className="h-6 w-6 rounded-full border border-[#fde08d]/70 object-cover object-top"
+          />
           <span>
             {recipientName
               ? `A Personal Wish for ${recipientName}`
