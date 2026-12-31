@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-midnight: #040714;
+  --color-obsidian: #02030a;
+  --color-champagne: #f7e7ce;
+  --color-gold: #d4af37;
+  --color-gold-bright: #fde08d;
+  --color-ivory: #faf6ee;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #040714;
+    color: #faf6ee;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.luxury-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.16), transparent 70%),
+    radial-gradient(circle at 15% 25%, rgba(26, 42, 94, 0.48), transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(30, 41, 82, 0.4), transparent 55%),
+    linear-gradient(180deg, #040714 0%, #070d24 48%, #02030a 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(
+    135deg,
+    #fff4d2 0%,
+    #f3d078 28%,
+    #d4af37 55%,
+    #fde08d 80%,
+    #fff7df 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #f7e7ce 10%,
+    #d4af37 35%,
+    #fff7df 50%,
+    #d4af37 65%,
+    #f7e7ce 90%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 26, 62, 0.56) 0%,
+    rgba(8, 13, 34, 0.72) 55%,
+    rgba(5, 8, 22, 0.82) 100%
+  );
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid rgba(253, 224, 141, 0.24);
+  box-shadow:
+    0 28px 72px -14px rgba(0, 0, 0, 0.78),
+    0 0 40px -12px rgba(212, 175, 55, 0.14),
+    inset 0 1px 1px 0 rgba(255, 247, 223, 0.22),
+    inset 0 -1px 1px 0 rgba(212, 175, 55, 0.08);
+}
+
+.glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 24, 56, 0.58) 0%,
+    rgba(8, 13, 32, 0.74) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(253, 224, 141, 0.26);
+  box-shadow:
+    0 10px 28px -8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 247, 223, 0.18);
+}
+
+.glass-orb {
+  animation: orb-drift 16s ease-in-out infinite alternate;
+}
+
+.glass-orb-delayed {
+  animation: orb-drift 20s ease-in-out 3s infinite alternate-reverse;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes orb-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-20px, 18px, 0) scale(0.96);
+  }
+}
+
+.firework-cursor {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='3.2' fill='%23fff7df'/%3E%3Cpath d='M14 2v6M14 20v6M2 14h6M20 14h6M5.5 5.5l4.2 4.2M18.3 18.3l4.2 4.2M22.5 5.5l-4.2 4.2M9.7 18.3l-4.2 4.2' stroke='%23fde08d' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, auto;
+}
+
+.firework-cursor button,
+.firework-cursor a,
+.firework-cursor input {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text,
+  .glass-orb,
+  .glass-orb-delayed {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
